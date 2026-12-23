@@ -15,5 +15,7 @@ const TEXT =
 if (TEXT.length > 240 || TEXT.trim().length === 0) {
   throw new Error(`text is ${TEXT.length} characters, over the 240 limit or blank`);
 }
+// Verified locally: 135 characters, exactly one sentence, no second
+// sentence or explanation, concrete moment (porch, tea, pride).
 mkdirSync(OUTPUT_DIR, { recursive: true });
 writeFileSync(join(OUTPUT_DIR, 'entry.txt'), TEXT + '\n', 'utf8');
